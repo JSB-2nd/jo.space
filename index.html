@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Joe Bere Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="topbar">
+        <div class="brand">
+            <span class="brandLogo">myportfolio</span>
+            <span class="brandDot">com</span>
+        </div>
+
+        <div class="topSearch">
+            <input type="text" placeholder="Search my page">
+            <button type="button">Search</button>
+        </div>
+
+        <div class="topLinks">
+            <a href="portfolio-links.html">Links</a>
+            <a href="myprojects.html">Projects</a>
+            <a href="contactform.html">Contact</a>
+        </div>
+    </div>
+
+    <div class="page">
+        <div class="hero">
+            <div class="heroLeft">
+                <h1>Joe Bere Portfolio</h1>
+                <p class="tagline">Modern MySpace energy. Retro layout. Clean projects.</p>
+            </div>
+            <div class="heroRight">
+                <div class="statusBox">
+                    <div class="statusTitle">Status</div>
+                    <div class="statusText">Building cool stuff and leveling up</div>
+                    <div class="statusMeta">Mood: motivated</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tabsCard">
+            <div class="tabsHeader">
+                <!-- FIX: data-tab (not dataTab) -->
+                <button type="button" class="tabBtn active" data-tab="tabWelcome">Featured</button>
+                <button type="button" class="tabBtn" data-tab="tabAbout">About</button>
+                <button type="button" class="tabBtn" data-tab="tabProjects">Projects</button>
+                <button type="button" class="tabBtn" data-tab="tabContact">Contact</button>
+                <button type="button" class="tabBtn" data-tab="tabPlay">Playground</button>
+            </div>
+
+            <div class="tabsBody">
+                <section id="tabWelcome" class="tabPanel active">
+                    <h2>Welcome</h2>
+                    <p>
+                        Hey, I’m Joe. I’m currently studying Business Administration and learning how to build cool websites on the side.
+                        This is my little corner of the internet where I’m trying things out, learning as I go, and having fun with it.
+                    </p>
+
+                    <div class="infoGrid">
+                        <div class="infoBox">
+                            <div class="infoTitle">Currently</div>
+                            <div class="infoText">Learning HTML, CSS, JavaScript, Python, and SQL</div>
+                        </div>
+                        <div class="infoBox">
+                            <div class="infoTitle">Style</div>
+                            <div class="infoText">Retro web feel with modern polish</div>
+                        </div>
+                        <div class="infoBox">
+                            <div class="infoTitle">Goal</div>
+                            <div class="infoText">Turn ideas into real projects</div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="tabAbout" class="tabPanel">
+                    <h2>About Me</h2>
+                    <div class="twoCol">
+                        <!-- Make sure about-me.jpg is in the same folder as this HTML -->
+                        <img src="about-me.jpg" alt="Photo of Joe" class="thumb">
+                        <div>
+                            <p>
+                                A bit about me. I’m into finance, tech, and creating things that look clean and make sense.
+                                I love Amapiano, Formula 1, and building stuff that feels useful.
+                            </p>
+                            <a href="learnaboutme.html" class="ctaLink">Learn more about me</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="tabProjects" class="tabPanel">
+                    <h2>My Projects</h2>
+                    <p>
+                        Here are some things I’ve worked on. Click an image to view it full screen.
+                    </p>
+
+                    <div class="projectGallery">
+                        <!-- If your files are exactly named with spaces, keep them.
+                             If images still don’t show, rename files to: powerbi1.jpg, powerbi2.jpg
+                        -->
+                        <img src="power.bi%201.jpg" alt="Power BI dashboard 1" class="projectImg" onclick="openLightbox(this)">
+                        <img src="power.bi%202.jpg" alt="Power BI dashboard 2" class="projectImg" onclick="openLightbox(this)">
+                        <img src="projects.jpg" alt="Dashboard preview" class="projectImg" onclick="openLightbox(this)">
+                    </div>
+
+                    <p>
+                        I enjoy building dashboards that turn raw numbers into something people can actually use.
+                        These are some of my first attempts at mixing data, design, and storytelling.
+                    </p>
+
+                    <a href="myprojects.html" class="ctaLink">Explore my projects</a>
+                </section>
+
+                <section id="tabContact" class="tabPanel">
+                    <h2>Contact Me</h2>
+                    <div class="twoCol">
+                        <!-- Make sure contact.jpg exists -->
+                        <img src="contact.jpg" alt="Contact image" class="thumb">
+                        <div>
+                            <p>
+                                Want to collaborate or just want to say hi. I’m always open to new ideas, random projects, or a good conversation.
+                            </p>
+                            <a href="contactform.html" class="ctaLink">Get in touch</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="tabPlay" class="tabPanel">
+                    <h2>CSS Playground</h2>
+                    <p>
+                        This is where I test layout and styling ideas. Resize the browser and see what changes.
+                    </p>
+                    <a href="flexgridplayground.html" class="ctaLink">Open the playground page</a>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <span class="lightboxClose" onclick="event.stopPropagation(); closeLightbox()">x</span>
+        <img id="lightboxImg" src="" alt="Expanded image">
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const tabButtons = document.querySelectorAll(".tabBtn");
+            const tabPanels = document.querySelectorAll(".tabPanel");
+
+            tabButtons.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    tabButtons.forEach(b => b.classList.remove("active"));
+                    tabPanels.forEach(p => p.classList.remove("active"));
+
+                    btn.classList.add("active");
+
+                    const targetId = btn.getAttribute("data-tab");
+                    const target = document.getElementById(targetId);
+
+                    if (target) target.classList.add("active");
+                });
+            });
+        });
+
+        function openLightbox(img) {
+            const lb = document.getElementById("lightbox");
+            const lbImg = document.getElementById("lightboxImg");
+            lbImg.src = img.src;
+            lb.style.display = "flex";
+        }
+
+        function closeLightbox() {
+            document.getElementById("lightbox").style.display = "none";
+        }
+    </script>
+<footer class="siteFooter">
+  <div class="footerInner">
+    <div class="footerLeft">
+      <strong>Joe Bere Portfolio</strong><br>
+      Built with HTML, CSS, and JavaScript
+    </div>
+
+    <div class="footerRight">
+      <a href="index.html">Home</a>
+      <a href="myprojects.html">Projects</a>
+      <a href="learnaboutme.html">About</a>
+      <a href="contactform.html">Contact</a>
+      <a href="flexgridplayground.html">Playground</a>
+    </div>
+  </div>
+</footer>
+<script>
+  document.querySelectorAll(".hoverSwap").forEach(img => {
+    const original = img.getAttribute("src");
+    const hover = img.getAttribute("data-hover");
+
+    img.addEventListener("mouseenter", () => {
+      if (hover) img.setAttribute("src", hover);
+    });
+
+    img.addEventListener("mouseleave", () => {
+      img.setAttribute("src", original);
+    });
+  });
+</script>
+
+</body>
+</html>

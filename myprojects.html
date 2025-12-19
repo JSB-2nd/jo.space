@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Projects – Joe Bere</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand">
+      <span class="brandLogo">myportfolio</span>
+      <span class="brandDot">com</span>
+    </div>
+
+    <div class="topSearch">
+      <input type="text" placeholder="Search my page">
+      <button type="button">Search</button>
+    </div>
+
+    <div class="topLinks">
+      <a href="index.html">Home</a>
+      <a href="myprojects.html">Projects</a>
+      <a href="contactform.html">Contact</a>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="hero">
+      <div class="heroLeft">
+        <h1>My Projects</h1>
+        <p class="tagline">Dashboards, websites, experiments.</p>
+      </div>
+
+      <div class="heroRight">
+        <div class="statusBox">
+          <div class="statusTitle">Note</div>
+          <div class="statusText">Click an image to view full screen</div>
+          <div class="statusMeta">Updates coming often</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabsCard">
+      <div class="tabsBody">
+        <section class="tabPanel active">
+          <h2>Power BI Dashboards</h2>
+
+          <div class="projectGallery">
+            <img src="power.bi%201.jpg" class="projectImg" alt="Power BI dashboard 1" onclick="openLightbox(this)">
+            <img src="power.bi%202.jpg" class="projectImg" alt="Power BI dashboard 2" onclick="openLightbox(this)">
+            <img src="projects.jpg" class="projectImg" alt="Dashboard preview" onclick="openLightbox(this)">
+          </div>
+
+          <p>
+            I enjoy building dashboards that turn raw numbers into something people can actually use.
+            These are some of my first attempts at combining data, design and storytelling.
+          </p>
+
+          <a href="index.html" class="ctaLink">Back to Home</a>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="lightboxClose" onclick="event.stopPropagation(); closeLightbox()">x</span>
+    <img id="lightboxImg" src="" alt="Expanded image">
+  </div>
+
+  <script>
+    function openLightbox(img) {
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lightboxImg");
+      lbImg.src = img.src;
+      lb.style.display = "flex";
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").style.display = "none";
+    }
+  </script>
+<footer class="siteFooter">
+  <div class="footerInner">
+    <div class="footerLeft">
+      <strong>Joe Bere Portfolio</strong><br>
+      Built with HTML, CSS, and JavaScript
+    </div>
+
+    <div class="footerRight">
+      <a href="index.html">Home</a>
+      <a href="myprojects.html">Projects</a>
+      <a href="learnaboutme.html">About</a>
+      <a href="contactform.html">Contact</a>
+      <a href="flexgridplayground.html">Playground</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

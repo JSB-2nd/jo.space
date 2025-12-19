@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact – Joe Bere</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand">
+      <span class="brandLogo">myportfolio</span>
+      <span class="brandDot">com</span>
+    </div>
+
+    <div class="topSearch">
+      <input type="text" placeholder="Search my page">
+      <button type="button">Search</button>
+    </div>
+
+    <div class="topLinks">
+      <a href="index.html">Home</a>
+      <a href="myprojects.html">Projects</a>
+      <a href="contactform.html">Contact</a>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="hero">
+      <div class="heroLeft">
+        <h1>Contact</h1>
+        <p class="tagline">Say hi, collaborate, or send a booking request.</p>
+      </div>
+
+      <div class="heroRight">
+        <div class="statusBox">
+          <div class="statusTitle">Reply speed</div>
+          <div class="statusText">Fast when I’m not in class</div>
+          <div class="statusMeta">Usually within a day</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabsCard">
+      <div class="tabsBody">
+        <section class="tabPanel active">
+          <h2>Send a message</h2>
+
+          <form id="contact-form" class="contactGrid">
+            <div class="field">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="field">
+              <label for="email">Your Email</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="field full">
+              <label for="message">Your Message</label>
+              <textarea id="message" name="message" rows="6" required></textarea>
+            </div>
+
+            <div class="full">
+              <button type="submit">Send Message</button>
+            </div>
+          </form>
+
+          <a href="index.html" class="ctaLink">Back to Home</a>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("contact-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      alert("We will contact you soon");
+      this.reset();
+    });
+  </script>
+<footer class="siteFooter">
+  <div class="footerInner">
+    <div class="footerLeft">
+      <strong>Joe Bere Portfolio</strong><br>
+      Built with HTML, CSS, and JavaScript
+    </div>
+
+    <div class="footerRight">
+      <a href="index.html">Home</a>
+      <a href="myprojects.html">Projects</a>
+      <a href="learnaboutme.html">About</a>
+      <a href="contactform.html">Contact</a>
+      <a href="flexgridplayground.html">Playground</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

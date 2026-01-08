@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,6 +6,7 @@
   <title>My Projects – Joe Bere</title>
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
   <div class="topbar">
@@ -47,9 +49,10 @@
           <h2>Power BI Dashboards</h2>
 
           <div class="projectGallery">
-            <img src="power.bi%201.jpg" class="projectImg" alt="Power BI dashboard 1" onclick="openLightbox(this)">
-            <img src="power.bi%202.jpg" class="projectImg" alt="Power BI dashboard 2" onclick="openLightbox(this)">
-            <img src="projects.jpg" class="projectImg" alt="Dashboard preview" onclick="openLightbox(this)">
+            <!-- FIXED PATHS -->
+            <img src="img/power-bi-1.jpg" class="projectImg" alt="Power BI dashboard 1" onclick="openLightbox(this)">
+            <img src="img/power-bi-2.jpg" class="projectImg" alt="Power BI dashboard 2" onclick="openLightbox(this)">
+            <img src="img/projects.jpg" class="projectImg" alt="Dashboard preview" onclick="openLightbox(this)">
           </div>
 
           <p>
@@ -68,6 +71,23 @@
     <img id="lightboxImg" src="" alt="Expanded image">
   </div>
 
+  <footer class="siteFooter">
+    <div class="footerInner">
+      <div class="footerLeft">
+        <strong>Joe Bere Portfolio</strong><br>
+        Built with HTML, CSS, and JavaScript
+      </div>
+
+      <div class="footerRight">
+        <a href="index.html">Home</a>
+        <a href="myprojects.html">Projects</a>
+        <a href="learnaboutme.html">About</a>
+        <a href="contactform.html">Contact</a>
+        <a href="flexgridplayground.html">Playground</a>
+      </div>
+    </div>
+  </footer>
+
   <script>
     function openLightbox(img) {
       const lb = document.getElementById("lightbox");
@@ -80,22 +100,6 @@
       document.getElementById("lightbox").style.display = "none";
     }
   </script>
-<footer class="siteFooter">
-  <div class="footerInner">
-    <div class="footerLeft">
-      <strong>Joe Bere Portfolio</strong><br>
-      Built with HTML, CSS, and JavaScript
-    </div>
-
-    <div class="footerRight">
-      <a href="index.html">Home</a>
-      <a href="myprojects.html">Projects</a>
-      <a href="learnaboutme.html">About</a>
-      <a href="contactform.html">Contact</a>
-      <a href="flexgridplayground.html">Playground</a>
-    </div>
-  </div>
-</footer>
 
 </body>
 </html>

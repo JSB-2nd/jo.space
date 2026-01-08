@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact – Joe Bere</title>
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
   <div class="topbar">
@@ -46,7 +48,7 @@
         <section class="tabPanel active">
           <h2>Send a message</h2>
 
-          <form id="contact-form" class="contactGrid">
+          <form id="contact-form" class="contactGrid" novalidate>
             <div class="field">
               <label for="name">Your Name</label>
               <input type="text" id="name" name="name" required>
@@ -73,29 +75,42 @@
     </div>
   </div>
 
+  <footer class="siteFooter">
+    <div class="footerInner">
+      <div class="footerLeft">
+        <strong>Joe Bere Portfolio</strong><br>
+        Built with HTML, CSS, and JavaScript
+      </div>
+
+      <div class="footerRight">
+        <a href="index.html">Home</a>
+        <a href="myprojects.html">Projects</a>
+        <a href="learnaboutme.html">About</a>
+        <a href="contactform.html">Contact</a>
+        <a href="flexgridplayground.html">Playground</a>
+      </div>
+    </div>
+  </footer>
+
   <script>
-    document.getElementById("contact-form").addEventListener("submit", function (e) {
+    const form = document.getElementById("contact-form");
+
+    form.addEventListener("submit", function (e) {
       e.preventDefault();
-      alert("We will contact you soon");
-      this.reset();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (!name || !email || !message) {
+        alert("Please fill in all fields.");
+        return;
+      }
+
+      alert("Message sent. I will contact you soon.");
+      form.reset();
     });
   </script>
-<footer class="siteFooter">
-  <div class="footerInner">
-    <div class="footerLeft">
-      <strong>Joe Bere Portfolio</strong><br>
-      Built with HTML, CSS, and JavaScript
-    </div>
-
-    <div class="footerRight">
-      <a href="index.html">Home</a>
-      <a href="myprojects.html">Projects</a>
-      <a href="learnaboutme.html">About</a>
-      <a href="contactform.html">Contact</a>
-      <a href="flexgridplayground.html">Playground</a>
-    </div>
-  </div>
-</footer>
 
 </body>
 </html>
